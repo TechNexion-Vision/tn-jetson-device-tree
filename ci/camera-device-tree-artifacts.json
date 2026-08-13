@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "kind": "camera-device-tree-artifact-index",
+  "fragments": [
+    "ci/camera-device-tree-artifacts/shared.json",
+    "ci/camera-device-tree-artifacts/partners/dsboard-thrmax.json"
+  ]
+}
