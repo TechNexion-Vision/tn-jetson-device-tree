@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "camera-device-tree-artifact-fragment",
+  "group": "partners/dsboard-ornxs",
+  "artifacts": [
+    {
+      "id": "dsboard-ornxs.tevs.dual",
+      "type": "camera-overlay",
+      "output": "tegra234-p3767-camera-dsboard-ornxs-tevs-dual-overlay.dtbo",
+      "source": "overlay/tegra234-p3767-camera-dsboard-ornxs-tevs-dual-overlay.dts",
+      "makefile": "overlay/Makefile",
+      "makeVariable": "dtbo-y",
+      "platforms": [
+        "dsboard-ornxs"
+      ],
+      "camera": "tevs",
+      "variant": "dual",
+      "lifecycle": "supported"
+    }
+  ]
+}

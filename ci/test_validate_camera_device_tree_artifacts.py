@@ -69,6 +69,10 @@ class DeviceTreeCatalogTests(unittest.TestCase):
             "partners/j401",
         )
         self.assertEqual(
+            validator.fragment_group({"platforms": ["dsboard-ornxs"]}),
+            "partners/dsboard-ornxs",
+        )
+        self.assertEqual(
             validator.fragment_group({"platforms": ["x6-orin"]}),
             "partners/x6-orin",
         )
@@ -77,6 +81,23 @@ class DeviceTreeCatalogTests(unittest.TestCase):
             "partners/tek-orin",
         )
         self.assertEqual(validator.fragment_group({"platforms": []}), "shared")
+
+    def test_dsboard_ornxs_tevs_overlay_is_inferred_as_supported(self) -> None:
+        output = "tegra234-p3767-camera-dsboard-ornxs-tevs-dual-overlay.dtbo"
+        declaration = {
+            "output": output,
+            "source": f"overlay/{Path(output).stem}.dts",
+            "makefile": "overlay/Makefile",
+            "makeVariable": "dtbo-y",
+        }
+
+        inferred = validator.infer_entry(declaration["source"], declaration)
+
+        self.assertEqual(inferred["id"], "dsboard-ornxs.tevs.dual")
+        self.assertEqual(inferred["platforms"], ["dsboard-ornxs"])
+        self.assertEqual(inferred["camera"], "tevs")
+        self.assertEqual(inferred["variant"], "dual")
+        self.assertEqual(inferred["lifecycle"], "supported")
 
     def test_current_branch_makefiles_dts_and_catalog_are_three_way_consistent(self) -> None:
         digest = validator.validate_repository(REPO_ROOT)

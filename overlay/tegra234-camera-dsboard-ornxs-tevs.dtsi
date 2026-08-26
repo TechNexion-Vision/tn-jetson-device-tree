@@ -1,0 +1,682 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-FileCopyrightText: Copyright (c) 2023-2024, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 2026, TechNexion Ltd. All rights reserved.
+
+#include <dt-bindings/clock/tegra234-clock.h>
+#include <dt-bindings/gpio/tegra234-gpio.h>
+
+/ {
+	fragment-camera@0 {
+		target-path = "/";
+
+		__overlay__ {
+			tegra-capture-vi {
+				num-channels = <2>;
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+
+						dsboard_ornxs_tevs_vi_in0: endpoint {
+							port-index = <CAM0_PORT_INDEX>;
+							bus-width = <CAM0_LANES>;
+							remote-endpoint = <&dsboard_ornxs_tevs_csi_out0>;
+						};
+					};
+
+					port@1 {
+						reg = <1>;
+
+						dsboard_ornxs_tevs_vi_in1: endpoint {
+							port-index = <CAM1_PORT_INDEX>;
+							bus-width = <CAM1_LANES>;
+							remote-endpoint = <&dsboard_ornxs_tevs_csi_out1>;
+						};
+					};
+				};
+			};
+
+			bus@0 {
+				host1x@13e00000 {
+					nvcsi@15a00000 {
+						num-channels = <2>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+
+						channel@0 {
+							reg = <0>;
+
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+
+								port@0 {
+									reg = <0>;
+
+								dsboard_ornxs_tevs_csi_in0: endpoint@0 {
+									port-index = <CAM0_PORT_INDEX>;
+									bus-width = <CAM0_LANES>;
+										remote-endpoint = <&dsboard_ornxs_tevs_out0>;
+									};
+								};
+
+								port@1 {
+									reg = <1>;
+
+									dsboard_ornxs_tevs_csi_out0: endpoint@1 {
+										remote-endpoint = <&dsboard_ornxs_tevs_vi_in0>;
+									};
+								};
+							};
+						};
+
+						channel@1 {
+							reg = <1>;
+
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+
+								port@0 {
+									reg = <0>;
+
+								dsboard_ornxs_tevs_csi_in1: endpoint@2 {
+									port-index = <CAM1_PORT_INDEX>;
+									bus-width = <CAM1_LANES>;
+										remote-endpoint = <&dsboard_ornxs_tevs_out1>;
+									};
+								};
+
+								port@1 {
+									reg = <1>;
+
+									dsboard_ornxs_tevs_csi_out1: endpoint@3 {
+										remote-endpoint = <&dsboard_ornxs_tevs_vi_in1>;
+									};
+								};
+							};
+						};
+					};
+				};
+
+				cam_i2cmux {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					i2c_0: i2c@0 {
+						reg = <0>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+
+						dsboard_ornxs_tevs_cam0: rpi22_tevs_a@48 {
+							compatible = "tn,tevs";
+							reg = <0x48>;
+							devnode = "video0";
+							physical_w = "3.840";
+							physical_h = "2.400";
+							sensor_model = "tevs";
+							use_sensor_mode_id = "false";
+
+							mode0 { /* TEVS_MODE_3280x2464_21FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "3280";
+								active_h = "2464";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "21000000"; /* 21.0 fps */
+								step_framerate = "1";
+								default_framerate = "21000000"; /* 21.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode1 { /* TEVS_MODE_3280x1848_28FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "3280";
+								active_h = "1848";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "28000000"; /* 28.0 fps */
+								step_framerate = "1";
+								default_framerate = "28000000"; /* 28.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode2 { /* TEVS_MODE_1920x1080_30FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1920";
+								active_h = "1080";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "30000000"; /* 30.0 fps */
+								step_framerate = "1";
+								default_framerate = "30000000"; /* 30.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode3 { /* TEVS_MODE_1640x1232_30FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1640";
+								active_h = "1232";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "30000000"; /* 30.0 fps */
+								step_framerate = "1";
+								default_framerate = "30000000"; /* 30.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode4 { /* TEVS_MODE_1280x720_60FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1280";
+								active_h = "720";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "60000000"; /* 60.0 fps */
+								step_framerate = "1";
+								default_framerate = "60000000"; /* 60.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode5 { /* TEVS_MODE_640x480_60FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM0_LANES_STRING;
+								tegra_sinterface = CAM0_SINTERFACE;
+								lane_polarity = CAM0_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM0_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "640";
+								active_h = "480";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "60000000"; /* 60.0 fps */
+								step_framerate = "1";
+								default_framerate = "60000000"; /* 60.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+
+								port@0 {
+									reg = <0>;
+
+								dsboard_ornxs_tevs_out0: endpoint {
+									port-index = <CAM0_PORT_INDEX>;
+									bus-width = <CAM0_LANES>;
+									remote-endpoint = <&dsboard_ornxs_tevs_csi_in0>;
+									clock-noncontinuous;
+									link-frequencies = /bits/ 64 <400000000>;
+									};
+								};
+							};
+						};
+					};
+
+					i2c_1: i2c@1 {
+						reg = <1>;
+						#address-cells = <1>;
+						#size-cells = <0>;
+
+						dsboard_ornxs_tevs_cam1: rpi22_tevs_c@48 {
+							compatible = "tn,tevs";
+							reg = <0x48>;
+							devnode = "video1";
+							physical_w = "3.840";
+							physical_h = "2.400";
+							sensor_model = "tevs";
+							use_sensor_mode_id = "false";
+
+							mode0 { /* TEVS_MODE_3280x2464_21FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "3280";
+								active_h = "2464";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "21000000"; /* 21.0 fps */
+								step_framerate = "1";
+								default_framerate = "21000000"; /* 21.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode1 { /* TEVS_MODE_3280x1848_28FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "3280";
+								active_h = "1848";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "28000000"; /* 28.0 fps */
+								step_framerate = "1";
+								default_framerate = "28000000"; /* 28.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode2 { /* TEVS_MODE_1920x1080_30FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1920";
+								active_h = "1080";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "30000000"; /* 30.0 fps */
+								step_framerate = "1";
+								default_framerate = "30000000"; /* 30.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode3 { /* TEVS_MODE_1640x1232_30FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1640";
+								active_h = "1232";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "30000000"; /* 30.0 fps */
+								step_framerate = "1";
+								default_framerate = "30000000"; /* 30.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode4 { /* TEVS_MODE_1280x720_60FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "1280";
+								active_h = "720";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "60000000"; /* 60.0 fps */
+								step_framerate = "1";
+								default_framerate = "60000000"; /* 60.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							mode5 { /* TEVS_MODE_640x480_60FPS */
+								mclk_khz = "24000";
+								num_lanes = CAM1_LANES_STRING;
+								tegra_sinterface = CAM1_SINTERFACE;
+								lane_polarity = CAM1_LANE_POLARITY;
+								phy_mode = "DPHY";
+								discontinuous_clk = CAM1_DISCONTINUOUS_CLK;
+								dpcm_enable = "false";
+								cil_settletime = "0";
+								active_w = "640";
+								active_h = "480";
+								mode_type = "yuv";
+								pixel_phase = "uyvy";
+								csi_pixel_bit_depth = "16";
+								readout_orientation = "90";
+								line_length = "3448";
+								inherent_gain = "1";
+								mclk_multiplier = "9.33";
+								pix_clk_hz = CAM_PIX_CLK_HZ;
+								gain_factor = "16";
+								framerate_factor = "1000000";
+								exposure_factor = "1000000";
+								min_gain_val = "16"; /* 1.00x */
+								max_gain_val = "170"; /* 10.66x */
+								step_gain_val = "1";
+								default_gain = "16"; /* 1.00x */
+								min_hdr_ratio = "1";
+								max_hdr_ratio = "1";
+								min_framerate = "2000000"; /* 2.0 fps */
+								max_framerate = "60000000"; /* 60.0 fps */
+								step_framerate = "1";
+								default_framerate = "60000000"; /* 60.0 fps */
+								min_exp_time = "13"; /* us */
+								max_exp_time = "683709"; /* us */
+								step_exp_time = "1";
+								default_exp_time = "2495"; /* us */
+								embedded_metadata_height = "0";
+							};
+
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+
+								port@0 {
+									reg = <0>;
+
+								dsboard_ornxs_tevs_out1: endpoint {
+									port-index = <CAM1_PORT_INDEX>;
+									bus-width = <CAM1_LANES>;
+										remote-endpoint = <&dsboard_ornxs_tevs_csi_in1>;
+										clock-noncontinuous;
+										link-frequencies = /bits/ 64 <400000000>;
+									};
+								};
+							};
+						};
+					};
+				};
+			};
+
+			tcp: tegra-camera-platform {
+				compatible = "nvidia, tegra-camera-platform";
+				num_csi_lanes = <TOTAL_CSI_LANES>;
+				max_lane_speed = <1500000>;
+				min_bits_per_pixel = <10>;
+				vi_peak_byte_per_pixel = <2>;
+				vi_bw_margin_pct = <25>;
+				max_pixel_rate = <480000>;
+				isp_peak_byte_per_pixel = <5>;
+				isp_bw_margin_pct = <25>;
+
+				modules {
+					module0 {
+						badge = "dsboard_ornxs_front_TEVS";
+						position = "front";
+						orientation = "1";
+
+						drivernode0 {
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/cam_i2cmux/i2c@0/rpi22_tevs_a@48";
+						};
+					};
+
+					module1 {
+						badge = "dsboard_ornxs_rear_TEVS";
+						position = "rear";
+						orientation = "1";
+
+						drivernode0 {
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/cam_i2cmux/i2c@1/rpi22_tevs_c@48";
+						};
+					};
+				};
+			};
+		};
+	};
+};

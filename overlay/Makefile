@@ -78,6 +78,7 @@ dtbo-y += tegra234-p3767-camera-2nor0x-vls-gm2-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-2nor0x-vls-gm2-fsync-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-2nor0x-vls-gm2-tunnel-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-2nor0x-vls-gm2-tunnel-fsync-overlay.dtbo
+dtbo-y += tegra234-p3767-camera-dsboard-ornxs-tevs-dual-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-tek-orin-vls3.dtbo
 dtbo-y += tegra234-p3767-camera-aie510-onx-vls-gm2-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-aie510-onx-vls-gm2-fsync-overlay.dtbo
