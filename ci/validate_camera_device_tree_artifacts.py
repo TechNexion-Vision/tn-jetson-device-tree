@@ -21,9 +21,11 @@ SOURCE_PATTERN = re.compile(r"^[A-Za-z0-9_+./-]+\.dts$")
 GROUP_PATTERN = re.compile(r"^(?:(?:official|partners)/[a-z0-9][a-z0-9.-]*|shared)$")
 
 PLATFORM_TOKENS = (
+    ("p4071-camera-d331-", "d331"),
     ("p4071-camera-dsboard-thrmax", "dsboard-thrmax"),
 )
 SUPPORTED_PRODUCT_PLATFORMS = {
+    "d331",
     "dsboard-thrmax",
 }
 OFFICIAL_PLATFORMS: set[str] = set()

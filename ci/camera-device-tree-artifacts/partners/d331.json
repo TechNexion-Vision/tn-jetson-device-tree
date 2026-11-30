@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "camera-device-tree-artifact-fragment",
+  "group": "partners/d331",
+  "artifacts": [
+    {
+      "id": "d331.vls-gm2.default",
+      "type": "camera-overlay",
+      "output": "tegra264-p4071-camera-d331-vls-gm2-overlay.dtbo",
+      "source": "overlay/tegra264-p4071-camera-d331-vls-gm2-overlay.dts",
+      "makefile": "overlay/Makefile",
+      "makeVariable": "dtbo-y",
+      "platforms": [
+        "d331"
+      ],
+      "camera": "vls-gm2",
+      "variant": "default",
+      "lifecycle": "supported"
+    },
+    {
+      "id": "d331.vls-gm2.fsync",
+      "type": "camera-overlay",
+      "output": "tegra264-p4071-camera-d331-vls-gm2-fsync-overlay.dtbo",
+      "source": "overlay/tegra264-p4071-camera-d331-vls-gm2-fsync-overlay.dts",
+      "makefile": "overlay/Makefile",
+      "makeVariable": "dtbo-y",
+      "platforms": [
+        "d331"
+      ],
+      "camera": "vls-gm2",
+      "variant": "fsync",
+      "lifecycle": "supported"
+    }
+  ]
+}
