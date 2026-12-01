@@ -9,6 +9,7 @@
     "ci/camera-device-tree-artifacts/partners/aie900a-ao.json",
     "ci/camera-device-tree-artifacts/partners/d133oxb.json",
     "ci/camera-device-tree-artifacts/partners/eac-5000.json",
+    "ci/camera-device-tree-artifacts/partners/ibox-601-g2.json",
     "ci/camera-device-tree-artifacts/partners/j401.json",
     "ci/camera-device-tree-artifacts/partners/jco-6000-orn-a.json",
     "ci/camera-device-tree-artifacts/partners/tek-orin.json",
