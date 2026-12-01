@@ -77,7 +77,7 @@ dtbo-y += tegra234-p3767-camera-p3768-imx477-C.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-imx477-A.dtbo
 dtbo-y += tegra234-p3740-0002-p3701-0008-csi.dtbo
 
-# TechNexion camera overlay targets.
+# TechNexion camera overlay targets
 dtbo-y += tegra234-p3767-camera-p3768-tevs-dual-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vls3.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vls-gm2-overlay.dtbo
@@ -91,6 +91,10 @@ dtbo-y += tegra234-p3767-camera-p3768-vlm-gm2-fsync-external-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vlm-gm2-tunnel-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vlm-gm2-tunnel-fsync-overlay.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vlm-gm2-ext-io-overlay.dtbo
+dtbo-y += tegra234-p3768-camera-ibox-601-g2-vls-gm2-overlay.dtbo
+dtbo-y += tegra234-p3768-camera-ibox-601-g2-vls-gm2-fsync-overlay.dtbo
+dtbo-y += tegra234-p3768-camera-ibox-601-g2-vls-gm2-tunnel-overlay.dtbo
+dtbo-y += tegra234-p3768-camera-ibox-601-g2-vls-gm2-tunnel-fsync-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vls-gm2-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vls-gm2-fsync-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vls-gm2-fsync-external-overlay.dtbo
