@@ -22,6 +22,7 @@ GROUP_PATTERN = re.compile(r"^(?:(?:official|partners)/[a-z0-9][a-z0-9.-]*|share
 
 PLATFORM_TOKENS = (
     ("nru-161v-awp", "nru-161v-awp"),
+    ("nru-230v-awp", "nru-230v-awp"),
     ("jco-6000-orn-a", "jco-6000-orn-a"),
     ("afe-r750", "afe-r750-orinnx"),
     ("aie510-onx", "aie510-onx"),
@@ -49,6 +50,7 @@ SUPPORTED_PRODUCT_PLATFORMS = {
     "j401",
     "jco-6000-orn-a",
     "nru-161v-awp",
+    "nru-230v-awp",
     "x6-orin",
 }
 OFFICIAL_PLATFORMS = {"orin-nano", "agx-orin"}

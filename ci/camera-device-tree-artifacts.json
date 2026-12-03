@@ -12,6 +12,7 @@
     "ci/camera-device-tree-artifacts/partners/ibox-601-g2.json",
     "ci/camera-device-tree-artifacts/partners/j401.json",
     "ci/camera-device-tree-artifacts/partners/jco-6000-orn-a.json",
+    "ci/camera-device-tree-artifacts/partners/nru-230v-awp.json",
     "ci/camera-device-tree-artifacts/partners/tek-orin.json",
     "ci/camera-device-tree-artifacts/partners/x6-orin.json",
     "ci/camera-device-tree-artifacts/shared.json"
