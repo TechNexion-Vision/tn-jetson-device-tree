@@ -1,0 +1,878 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-FileCopyrightText: Copyright (c) 2015-2024, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/tegra234-clock.h>
+#include <dt-bindings/gpio/tegra234-gpio.h>
+#include <dt-bindings/pinctrl/pinctrl-tegra.h>
+#include <dt-bindings/tegra234-p3737-0000+p3701-0000.h>
+
+/* camera control gpio definitions */
+#define CAM0_RST_L		TEGRA234_MAIN_GPIO(H, 3)
+#define CAM0_PWDN		TEGRA234_MAIN_GPIO(H, 6)
+#define CAM1_RST_L		TEGRA234_MAIN_GPIO(AC, 1)
+#define CAM1_PWDN		TEGRA234_MAIN_GPIO(AC, 0)
+
+#define CAM_NUM 4
+
+#define CAM0_PORT 				0
+#define CAM0_LANES 				4
+#define CAM0_VC_ID 				0
+#define CAM0_LANES_STRING 		"4"
+#define CAM0_SINTERFACE			"serial_a"
+#define CAM0_LANE_POLARITY		"0"
+#define CAM0_PIXEL_CLK			"200000000"
+
+#define CAM1_PORT 				2
+#define CAM1_LANES 				4
+#define CAM1_VC_ID 				0
+#define CAM1_LANES_STRING 		"4"
+#define CAM1_SINTERFACE			"serial_c"
+#define CAM1_LANE_POLARITY		"0"
+#define CAM1_PIXEL_CLK			"200000000"
+
+#define CAM2_PORT 				4
+#define CAM2_LANES 				4
+#define CAM2_VC_ID 				0
+#define CAM2_LANES_STRING 		"4"
+#define CAM2_SINTERFACE			"serial_e"
+#define CAM2_LANE_POLARITY		"0"
+#define CAM2_PIXEL_CLK			"200000000"
+
+#define CAM3_PORT 				6
+#define CAM3_LANES 				4
+#define CAM3_VC_ID 				0
+#define CAM3_LANES_STRING 		"4"
+#define CAM3_SINTERFACE			"serial_g"
+#define CAM3_LANE_POLARITY		"0"
+#define CAM3_PIXEL_CLK			"200000000"
+
+#define TEVS_LINK_FREQ			400000000
+
+#define TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+	mclk_khz = "24000";							\
+	num_lanes = LANES;							\
+	tegra_sinterface = SINTERFACE;				\
+	lane_polarity = LANE_POLARITY;				\
+	phy_mode = "DPHY";							\
+	discontinuous_clk = "yes";					\
+	dpcm_enable = "false";						\
+	cil_settletime = "0";						\
+	mode_type = "yuv";							\
+	pixel_phase = "uyvy";						\
+	csi_pixel_bit_depth = "16";					\
+	readout_orientation = "90";					\
+	line_length = "3448";						\
+	inherent_gain = "1";						\
+	mclk_multiplier = "9.33";					\
+	pix_clk_hz = PIXEL_CLK;						\
+	gain_factor = "16";							\
+	framerate_factor = "1000000";				\
+	exposure_factor = "1000000";				\
+	min_gain_val = "16";						\
+	max_gain_val = "170";						\
+	step_gain_val = "1";						\
+	default_gain = "16";						\
+	min_hdr_ratio = "1";						\
+	max_hdr_ratio = "1";						\
+	min_framerate = "2000000";					\
+	step_framerate = "1";						\
+	min_exp_time = "13";						\
+	max_exp_time = "683709";					\
+	step_exp_time = "1";						\
+	default_exp_time = "2495";					\
+	embedded_metadata_height = "0";
+
+#define TEVS_MODES(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+	mode0 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "3280";						\
+		active_h = "2464";						\
+		max_framerate = "21000000";				\
+		default_framerate = "21000000";			\
+	};											\
+	mode1 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "3280";						\
+		active_h = "1848";						\
+		max_framerate = "28000000";				\
+		default_framerate = "28000000";			\
+	};											\
+	mode2 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "1920";						\
+		active_h = "1080";						\
+		max_framerate = "30000000";				\
+		default_framerate = "30000000";			\
+	};											\
+	mode3 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "1640";						\
+		active_h = "1232";						\
+		max_framerate = "30000000";				\
+		default_framerate = "30000000";			\
+	};											\
+	mode4 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "1280";						\
+		active_h = "720";						\
+		max_framerate = "60000000";				\
+		default_framerate = "60000000";			\
+	};											\
+	mode5 {										\
+		TEVS_MODE_COMMON(LANES, SINTERFACE, LANE_POLARITY, PIXEL_CLK)	\
+		active_w = "640";						\
+		active_h = "480";						\
+		max_framerate = "60000000";				\
+		default_framerate = "60000000";			\
+	};
+
+/ {
+	overlay-name = "TechNexion 4 TEVS Camera with IPEX adapter board";
+	jetson-header-name = "Jetson AGX CSI Connector";
+	compatible = JETSON_COMPATIBLE;
+
+	fragment@0 {
+		target = <&pinmux>;
+		__overlay__ {
+			pinctrl-names = "default";
+			pinctrl-0 = <&jetson_io_pinmux>;
+			jetson_io_pinmux: exp-header-pinmux {
+				hdr40-pin15 {
+					nvidia,pins = "soc_gpio39_pn1";
+					nvidia,function = "gp";
+					nvidia,pin-group = "pwm1";
+					nvidia,pin-label = "cam_ext_sync_in";
+					nvidia,tristate = <TEGRA_PIN_DISABLE>;
+					nvidia,enable-input = <TEGRA_PIN_DISABLE>;
+				};
+			};
+		};
+	};
+
+	fragment-camera-tevs@1 {
+		target-path = "/";
+		__overlay__ {
+			tegra-capture-vi  {
+				num-channels = <CAM_NUM>;
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					vi_port0: port@0 {
+						status = "okay";
+						reg = <0>;
+
+						vi_in0: endpoint {
+							status = "okay";
+							vc-id = <CAM0_VC_ID>;
+							port-index = <CAM0_PORT>;
+							bus-width = <CAM0_LANES>;
+							remote-endpoint = <&csi_0_out>;
+						};
+					};
+
+					vi_port1: port@1 {
+						status = "okay";
+						reg = <1>;
+
+						vi_in1: endpoint {
+							status = "okay";
+							vc-id = <CAM1_VC_ID>;
+							port-index = <CAM1_PORT>;
+							bus-width = <CAM1_LANES>;
+							remote-endpoint = <&csi_1_out>;
+						};
+					};
+
+					vi_port2: port@2 {
+						status = "okay";
+						reg = <2>;
+
+						vi_in2: endpoint {
+							status = "okay";
+							vc-id = <CAM2_VC_ID>;
+							port-index = <CAM2_PORT>;
+							bus-width = <CAM2_LANES>;
+							remote-endpoint = <&csi_2_out>;
+						};
+					};
+
+					vi_port3: port@3 {
+						status = "okay";
+						reg = <3>;
+
+						vi_in3: endpoint {
+							status = "okay";
+							vc-id = <CAM3_VC_ID>;
+							port-index = <5>;
+							bus-width = <CAM3_LANES>;
+							remote-endpoint = <&csi_3_out>;
+						};
+					};
+
+					vi_port4: port@4 {
+						reg = <4>;
+						status = "disabled";
+						endpoint {
+							status = "disabled";
+							vc-id = <1>;
+							port-index = <0>;
+							bus-width = <2>;
+						};
+					};
+
+					vi_port5: port@5 {
+						reg = <5>;
+						status = "disabled";
+						endpoint {
+							status = "disabled";
+							vc-id = <1>;
+							port-index = <1>;
+							bus-width = <2>;
+						};
+					};
+
+					vi_port6: port@6 {
+						reg = <6>;
+						status = "disabled";
+						endpoint {
+							status = "disabled";
+							vc-id = <1>;
+							port-index = <2>;
+							bus-width = <2>;
+						};
+					};
+
+					vi_port7: port@7 {
+						reg = <7>;
+						status = "disabled";
+						endpoint {
+							status = "disabled";
+							vc-id = <1>;
+							port-index = <3>;
+							bus-width = <2>;
+						};
+					};
+				};
+			};
+
+			tegra-camera-platform {
+				compatible = "nvidia, tegra-camera-platform";
+
+				num_csi_lanes = <16>;
+				max_lane_speed = <2500000>;
+				min_bits_per_pixel = <16>;
+				vi_peak_byte_per_pixel = <2>;
+				vi_bw_margin_pct = <67>;
+
+				modules {
+					status = "okay";
+					module0 {
+						status = "okay";
+						badge = "tevs_a";
+						position = "rear";
+						orientation = "1";
+						drivernode0 {
+							status = "okay";
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@3180000/tca9548@72/i2c@0/rpi22_tevs_a@48";
+						};
+					};
+
+					module1 {
+						status = "okay";
+						badge = "tevs_b";
+						position = "rear";
+						orientation = "1";
+						drivernode0 {
+							status = "okay";
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@3180000/tca9548@72/i2c@1/rpi22_tevs_b@48";
+						};
+					};
+
+					module2 {
+						status = "okay";
+						badge = "tevs_c";
+						position = "rear";
+						orientation = "1";
+						drivernode0 {
+							status = "okay";
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@3180000/tca9548@72/i2c@2/rpi22_tevs_c@48";
+						};
+					};
+
+					module3 {
+						status = "okay";
+						badge = "tevs_d";
+						position = "rear";
+						orientation = "1";
+						drivernode0 {
+							status = "okay";
+							pcl_id = "v4l2_sensor";
+							sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/i2c@3180000/tca9548@72/i2c@3/rpi22_tevs_d@48";
+						};
+					};
+
+					module4 {
+						status = "disabled";
+						drivernode0 {
+							status = "disabled";
+						};
+					};
+
+					module5 {
+						status = "disabled";
+						drivernode0 {
+							status = "disabled";
+						};
+					};
+
+					module6 {
+						status = "disabled";
+						drivernode0 {
+							status = "disabled";
+						};
+					};
+
+					module7 {
+						status = "disabled";
+						drivernode0 {
+							status = "disabled";
+						};
+					};
+				};
+			};
+
+			bus@0 {
+				host1x@13e00000 {
+					nvcsi@15a00000 {
+						#address-cells = <1>;
+						#size-cells = <0>;
+
+						num-channels = <CAM_NUM>;
+
+						channel@0 {
+							status = "okay";
+							reg = <0>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "okay";
+
+								port@0 {
+									status = "okay";
+									reg = <0>;
+									csi_0_in: endpoint@0 {
+										status = "okay";
+										port-index = <CAM0_PORT>;
+										bus-width = <CAM0_LANES>;
+										remote-endpoint = <&rpi22_tevs_0_out>;
+									};
+								};
+
+								port@1 {
+									status = "okay";
+									reg = <1>;
+									csi_0_out: endpoint@1 {
+										status = "okay";
+										remote-endpoint = <&vi_in0>;
+									};
+								};
+							};
+						};
+
+						channel@1 {
+							status = "okay";
+							reg = <1>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "okay";
+
+								port@0 {
+									status = "okay";
+									reg = <0>;
+									csi_1_in: endpoint@2 {
+										status = "okay";
+										port-index = <CAM1_PORT>;
+										bus-width = <CAM1_LANES>;
+										remote-endpoint = <&rpi22_tevs_1_out>;
+									};
+								};
+
+								port@1 {
+									status = "okay";
+									reg = <1>;
+									csi_1_out: endpoint@3 {
+										status = "okay";
+										remote-endpoint = <&vi_in1>;
+									};
+								};
+							};
+						};
+
+						channel@2 {
+							status = "okay";
+							reg = <2>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "okay";
+
+								port@0 {
+									status = "okay";
+									reg = <0>;
+									csi_2_in: endpoint@4 {
+										status = "okay";
+										port-index = <CAM2_PORT>;
+										bus-width = <CAM2_LANES>;
+										remote-endpoint = <&rpi22_tevs_2_out>;
+									};
+								};
+
+								port@1 {
+									status = "okay";
+									reg = <1>;
+									csi_2_out: endpoint@5 {
+										status = "okay";
+										remote-endpoint = <&vi_in2>;
+									};
+								};
+							};
+						};
+
+						channel@3 {
+							status = "okay";
+							reg = <3>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "okay";
+
+								port@0 {
+									status = "okay";
+									reg = <0>;
+									csi_3_in: endpoint@6 {
+										status = "okay";
+										port-index = <CAM3_PORT>;
+										bus-width = <CAM3_LANES>;
+										remote-endpoint = <&rpi22_tevs_3_out>;
+									};
+								};
+
+								port@1 {
+									status = "okay";
+									reg = <1>;
+									csi_3_out: endpoint@7 {
+										status = "okay";
+										remote-endpoint = <&vi_in3>;
+									};
+								};
+							};
+						};
+
+						channel@4 {
+							status = "disabled";
+							reg = <4>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "disabled";
+
+								port@0 {
+									status = "disabled";
+									reg = <0>;
+									endpoint@8 {
+										status = "disabled";
+										port-index = <0>;
+										bus-width = <2>;
+									};
+								};
+
+								port@1 {
+									status = "disabled";
+									reg = <1>;
+									endpoint@9 {
+										status = "disabled";
+										port-index = <0>;
+										bus-width = <2>;
+									};
+								};
+							};
+						};
+
+						channel@5 {
+							status = "disabled";
+							reg = <5>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "disabled";
+
+								port@0 {
+									status = "disabled";
+									reg = <0>;
+									endpoint@10 {
+										status = "disabled";
+										port-index = <1>;
+										bus-width = <2>;
+									};
+								};
+
+								port@1 {
+									status = "disabled";
+									reg = <1>;
+									endpoint@11 {
+										status = "disabled";
+										port-index = <1>;
+										bus-width = <2>;
+									};
+								};
+							};
+						};
+
+						channel@6 {
+							status = "disabled";
+							reg = <6>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "disabled";
+
+								port@0 {
+									status = "disabled";
+									reg = <0>;
+									endpoint@12 {
+										status = "disabled";
+										port-index = <2>;
+										bus-width = <2>;
+									};
+								};
+
+								port@1 {
+									status = "disabled";
+									reg = <1>;
+									endpoint@13 {
+										status = "disabled";
+										port-index = <2>;
+										bus-width = <2>;
+									};
+								};
+							};
+						};
+
+						channel@7 {
+							status = "disabled";
+							reg = <7>;
+							ports {
+								#address-cells = <1>;
+								#size-cells = <0>;
+								status = "disabled";
+
+								port@0 {
+									status = "disabled";
+									reg = <0>;
+									endpoint@14 {
+										status = "disabled";
+										port-index = <3>;
+										bus-width = <2>;
+									};
+								};
+
+								port@1 {
+									status = "disabled";
+									reg = <1>;
+									endpoint@15 {
+										status = "disabled";
+										port-index = <3>;
+										bus-width = <2>;
+									};
+								};
+							};
+						};
+					};
+				};
+
+				gpio@2200000 {
+					camera-control-output-low {
+						status = "disabled";
+						gpio-hog;
+						output-low;
+						gpios = <CAM0_RST_L 0 CAM0_PWDN 0
+								CAM1_RST_L 0 CAM1_PWDN 0>;
+						label = "cam0-rst", "cam0-pwdn",
+								"cam1-rst", "cam1-pwdn";
+					};
+				};
+
+				i2c@3180000 {
+					tca9548@72 {
+						#address-cells = <1>;
+						#size-cells = <0>;
+
+						status = "okay";
+						compatible = "nxp,pca9548";
+						reg = <0x72>;
+						skip_mux_detect;
+
+						cam_i2c_0: i2c@0 {
+							reg = <0>;
+							i2c-mux,deselect-on-exit;
+							#address-cells = <1>;
+							#size-cells = <0>;
+						};
+						cam_i2c_1: i2c@1 {
+							reg = <1>;
+							i2c-mux,deselect-on-exit;
+							#address-cells = <1>;
+							#size-cells = <0>;
+						};
+						cam_i2c_2: i2c@2 {
+							reg = <2>;
+							i2c-mux,deselect-on-exit;
+							#address-cells = <1>;
+							#size-cells = <0>;
+						};
+						cam_i2c_3: i2c@3 {
+							reg = <3>;
+							i2c-mux,deselect-on-exit;
+							#address-cells = <1>;
+							#size-cells = <0>;
+						};
+					};
+
+					io_expander_front: pca9554@23 {
+						compatible = "nxp,pca9554";
+						reg = <0x23>;
+						gpio-controller;
+						#gpio-cells = <2>;
+							gpio-line-names = "CAM0_STANDBY", "CAM1_STANDBY", "CAM2_STANDBY", "CAM3_STANDBY",
+									"", "", "", "";
+						status = "okay";
+					};
+				};
+			};
+		};
+	};
+};
+
+&cam_i2c_0 {
+	io_expander_0: pca9554@27 {
+		compatible = "nxp,pca9554";
+		reg = <0x27>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "EXT_FRAME_EN",
+						  "",
+						  "",
+						  "",
+						  "PWR_EN0",
+						  "PWR_EN1",
+						  "CSI_STANDBY",
+						  "PWR_EN2";
+		status = "okay";
+	};
+
+	cam_0: rpi22_tevs_a@48 {
+		compatible = "tn,tevs";
+		/* I2C device address */
+		reg = <0x48>;
+		status = "okay";
+
+		reset-gpios = <&gpio CAM0_PWDN GPIO_ACTIVE_HIGH>;
+		standby-gpios = <&io_expander_0 6 GPIO_ACTIVE_HIGH>;
+
+		/* V4L2 device node location */
+		devnode = "video0";
+		/* Physical dimensions of sensor */
+		physical_w = "3.680";
+		physical_h = "2.760";
+		sensor_model = "tevs";
+		use_sensor_mode_id = "false";
+
+		TEVS_MODES(CAM0_LANES_STRING, CAM0_SINTERFACE, CAM0_LANE_POLARITY, CAM0_PIXEL_CLK)
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+
+				rpi22_tevs_0_out: endpoint {
+					port-index = <CAM0_PORT>;
+					bus-width = <CAM0_LANES>;
+					remote-endpoint = <&csi_0_in>;
+					clock-noncontinuous;
+					link-frequencies = /bits/ 64 <TEVS_LINK_FREQ>;
+				};
+			};
+		};
+	};
+};
+
+&cam_i2c_1 {
+	io_expander_1: pca9554@27 {
+		compatible = "nxp,pca9554";
+		reg = <0x27>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "EXT_FRAME_EN",
+						  "",
+						  "",
+						  "",
+						  "PWR_EN0",
+						  "PWR_EN1",
+						  "CSI_STANDBY",
+						  "PWR_EN2";
+		status = "okay";
+	};
+
+	cam_1: rpi22_tevs_b@48 {
+		compatible = "tn,tevs";
+		/* I2C device address */
+		reg = <0x48>;
+		status = "okay";
+
+		reset-gpios = <&gpio CAM1_PWDN GPIO_ACTIVE_HIGH>;
+		standby-gpios = <&io_expander_1 6 GPIO_ACTIVE_HIGH>;
+
+		/* V4L2 device node location */
+		devnode = "video1";
+		/* Physical dimensions of sensor */
+		physical_w = "3.680";
+		physical_h = "2.760";
+		sensor_model = "tevs";
+		use_sensor_mode_id = "false";
+
+		TEVS_MODES(CAM1_LANES_STRING, CAM1_SINTERFACE, CAM1_LANE_POLARITY, CAM1_PIXEL_CLK)
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+
+				rpi22_tevs_1_out: endpoint {
+					port-index = <CAM1_PORT>;
+					bus-width = <CAM1_LANES>;
+					remote-endpoint = <&csi_1_in>;
+					clock-noncontinuous;
+					link-frequencies = /bits/ 64 <TEVS_LINK_FREQ>;
+				};
+			};
+		};
+	};
+};
+
+&cam_i2c_2 {
+	io_expander_2: pca9554@27 {
+		compatible = "nxp,pca9554";
+		reg = <0x27>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "EXT_FRAME_EN",
+						  "",
+						  "",
+						  "",
+						  "PWR_EN0",
+						  "PWR_EN1",
+						  "CSI_STANDBY",
+						  "PWR_EN2";
+		status = "okay";
+	};
+
+	cam_2: rpi22_tevs_c@48 {
+		compatible = "tn,tevs";
+		/* I2C device address */
+		reg = <0x48>;
+		status = "okay";
+
+		reset-gpios = <&gpio CAM0_RST_L GPIO_ACTIVE_HIGH>;
+		standby-gpios = <&io_expander_2 6 GPIO_ACTIVE_HIGH>;
+
+		/* V4L2 device node location */
+		devnode = "video2";
+		/* Physical dimensions of sensor */
+		physical_w = "3.680";
+		physical_h = "2.760";
+		sensor_model = "tevs";
+		use_sensor_mode_id = "false";
+
+		TEVS_MODES(CAM2_LANES_STRING, CAM2_SINTERFACE, CAM2_LANE_POLARITY, CAM2_PIXEL_CLK)
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+
+				rpi22_tevs_2_out: endpoint {
+					port-index = <CAM2_PORT>;
+					bus-width = <CAM2_LANES>;
+					remote-endpoint = <&csi_2_in>;
+					clock-noncontinuous;
+					link-frequencies = /bits/ 64 <TEVS_LINK_FREQ>;
+				};
+			};
+		};
+	};
+};
+
+&cam_i2c_3 {
+	io_expander_3: pca9554@27 {
+		compatible = "nxp,pca9554";
+		reg = <0x27>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "EXT_FRAME_EN",
+						  "",
+						  "",
+						  "",
+						  "PWR_EN0",
+						  "PWR_EN1",
+						  "CSI_STANDBY",
+						  "PWR_EN2";
+		status = "okay";
+	};
+
+	cam_3: rpi22_tevs_d@48 {
+		compatible = "tn,tevs";
+		/* I2C device address */
+		reg = <0x48>;
+		status = "okay";
+
+		reset-gpios = <&gpio CAM1_RST_L GPIO_ACTIVE_HIGH>;
+		standby-gpios = <&io_expander_3 6 GPIO_ACTIVE_HIGH>;
+
+		/* V4L2 device node location */
+		devnode = "video3";
+		/* Physical dimensions of sensor */
+		physical_w = "3.680";
+		physical_h = "2.760";
+		sensor_model = "tevs";
+		use_sensor_mode_id = "false";
+
+		TEVS_MODES(CAM3_LANES_STRING, CAM3_SINTERFACE, CAM3_LANE_POLARITY, CAM3_PIXEL_CLK)
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+
+				rpi22_tevs_3_out: endpoint {
+					port-index = <CAM3_PORT>;
+					bus-width = <CAM3_LANES>;
+					remote-endpoint = <&csi_3_in>;
+					clock-noncontinuous;
+					link-frequencies = /bits/ 64 <TEVS_LINK_FREQ>;
+				};
+			};
+		};
+	};
+};

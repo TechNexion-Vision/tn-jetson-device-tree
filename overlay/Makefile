@@ -66,6 +66,9 @@ dtbo-y += tegra234-p3767-camera-p3768-imx219-A.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-imx219-imx477.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-imx477-C.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-imx477-A.dtbo
+
+# technexion camera overlay dtbos
+
 dtbo-y += tegra234-p3767-camera-p3768-tevs-dual.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vls3.dtbo
 dtbo-y += tegra234-p3767-camera-p3768-vls-gm2.dtbo
@@ -109,6 +112,10 @@ dtbo-y += tegra234-p3737-camera-vlm-gm2-fsync-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vlm-gm2-fsync-external-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vlm-gm2-tunnel-overlay.dtbo
 dtbo-y += tegra234-p3737-camera-vlm-gm2-tunnel-fsync-overlay.dtbo
+dtbo-y += tegra234-p3737-camera-tevs-ipex-4num-overlay.dtbo
+dtbo-y += tegra234-p3737-camera-tevs-ipex-4num-fsync-external-overlay.dtbo
+dtbo-y += tegra234-p3737-camera-tevs-ipex-6num-overlay.dtbo
+dtbo-y += tegra234-p3737-camera-tevs-ipex-6num-fsync-external-overlay.dtbo
 
 ifneq ($(dtb-y),)
 dtb-y := $(addprefix $(makefile-path)/,$(dtb-y))
